@@ -1,54 +1,41 @@
 ### 🚀 Asteroid X
 
-Asteroid X is a 2D game developed in Python using Pygame, inspired by classic arcade games like Asteroids. Control a spaceship in space, destroy asteroids that split into smaller pieces, and try to survive as long as possible while racking up points.
+Asteroid X é um jogo 2D desenvolvido em Python com Pygame, inspirado em jogos clássicos de arcade, como Asteroids. Controle uma nave espacial, destrua asteroides que se dividem em fragmentos menores e tente sobreviver pelo maior tempo possível enquanto acumula pontos.
 
+### 🎮 Objetivo
 
-### 🎮 Objective
+- Destruir os asteroides.
+- Sobreviver sem colidir.
+- Alcançar a maior pontuação possível e entrar no TOP 10.
 
-Destroy asteroids
+### 🛠️ Tecnologias utilizadas
 
-Survive without crashing
+- Python 3.x
+- Pygame
+- SQLite (classificação de pontuações)
+- Krita (edição de sprites)
 
-Score as high as possible and make it into the TOP 10
+### 📷 Capturas de tela do jogo
 
+**Menu**
 
-### 🛠️ Technologies Used
+![Imagem](https://github.com/user-attachments/assets/f6da0133-8778-4cdb-aabc-9c3e849c1de9)
 
-Python 3.x
+**Jogabilidade**
 
-Pygame
+![Imagem](https://github.com/user-attachments/assets/63460369-1675-431e-81ab-74e902b8beef)
 
-SQLite (Score Ranking)
+### 🧠 Lógica do jogo
 
-Krita (Sprite Editing)
+- A nave gira com as teclas de direção e se movimenta na direção para a qual está apontada.
+- Os disparos são realizados na direção atual da nave.
+- Asteroides grandes se dividem em dois asteroides médios quando destruídos.
+- Asteroides médios se dividem em dois asteroides pequenos.
+- As colisões utilizam detecção precisa por máscara de pixels.
+- As pontuações são salvas automaticamente em um banco de dados SQLite.
 
-### 📷 Game Screenshots
+### 👤 Autor
 
-Menu
+Criado por Pietro Rodrigues.
 
-![Image](https://github.com/user-attachments/assets/f6da0133-8778-4cdb-aabc-9c3e849c1de9)
-
-
-Gameplay
-
-![Image](https://github.com/user-attachments/assets/63460369-1675-431e-81ab-74e902b8beef)
-
-### 🧠 Logic
-
-The spaceship rotates with the arrow keys and moves in the current facing direction.
-
-Bullets are fired in the ship's current direction.
-
-Large asteroids break into two medium ones when destroyed.
-
-Medium asteroids break into two small ones.
-
-Collisions use pixel-perfect masking.
-
-Scores are automatically saved to a SQLite database.
-
-
-### 👤 author
-
-Created by Pietro Rodrigues.
-Feel free to contribute, improve, or adapt this project.
+Sinta-se à vontade para contribuir, aprimorar ou adaptar este projeto.
