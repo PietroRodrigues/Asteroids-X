@@ -16,23 +16,14 @@ for folder in all_forder:
     if os.path.exists(folder_path):
         include_files.append((folder_path, folder))
 
-executables = [
-    Executable(
-        main_script,
-        base=base,
-        target_name="Asteroids X",
-    )
-]
+executables = [Executable(main_script, base=base, target_name="Asteroids X")]
 
 setup(
     name="Asteroids X",
     version="1.0",
     description="Asteroids X application",
     options={
-        "build_exe": {
-            "packages": ["pygame", "os", "sqlite3"],
-            "include_files": include_files,
-        }
+        "build_exe": {"packages": ["pygame", "os", "sqlite3"], "include_files": include_files}
     },
     executables=executables,
 )
