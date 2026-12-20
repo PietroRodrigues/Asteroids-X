@@ -1,5 +1,4 @@
-
-from classPack.Game import Game 
+from classPack.Game import Game
 
 game = Game()
 

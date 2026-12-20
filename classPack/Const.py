@@ -1,6 +1,4 @@
-
-
-from pygame import K_UP, K_DOWN, K_LEFT, K_RIGHT, K_w, K_a, K_s, K_d, K_SPACE, K_RETURN, USEREVENT
+from pygame import K_DOWN, K_LEFT, K_RETURN, K_RIGHT, K_SPACE, K_UP, USEREVENT, K_a, K_d, K_s, K_w
 
 # W
 WIN_WIDTH = 720
@@ -13,11 +11,13 @@ C_CYAN_NEON = (102, 252, 241)
 C_PURPLE_ELECTRIC = (157, 0, 255)
 
 # M
-MENU_OPTION = ("NEW GAME 1P",
-               "NEW GAME 2P - COOPERATIVE",
-               "NEW GAME 2P - COMPETITIVE",
-               "SCORE",
-               "EXIT")
+MENU_OPTION = (
+    "NEW GAME 1P",
+    "NEW GAME 2P - COOPERATIVE",
+    "NEW GAME 2P - COMPETITIVE",
+    "SCORE",
+    "EXIT",
+)
 
 
 ENTITY_SPEED = {
@@ -40,43 +40,22 @@ ENTITY_HEALTH = {
     "AsteroidSmall": 10,
 }
 
-TIMEOUT_LEVEL = 100000  #100 seconds
+TIMEOUT_LEVEL = 100000  # 100 seconds
 EVENT_TIMEOUT = USEREVENT + 2
 TIMEOUT_STAP = 100
 EVENT_ASTEROIDS = USEREVENT + 1
 ASTEROIDS_SPAWN_RATE = 6000  # milliseconds
 
-ASTEROIDS_LIMIT = {
-    "Level1": 10,
-    "Level2": 15
-}
+ASTEROIDS_LIMIT = {"Level1": 10, "Level2": 15}
 
-PLAYER_KEY_UP = {
-    "Player1": K_w,
-    "Player2": K_UP
-}
-PLAYER_KEY_DOWN = {
-    "Player1": K_s,
-    "Player2": K_DOWN
-}
-PLAYER_KEY_LEFT = {
-    "Player1": K_a,
-    "Player2": K_LEFT
-}
-PLAYER_KEY_RIGHT = {
-    "Player1": K_d,
-    "Player2": K_RIGHT
-}
+PLAYER_KEY_UP = {"Player1": K_w, "Player2": K_UP}
+PLAYER_KEY_DOWN = {"Player1": K_s, "Player2": K_DOWN}
+PLAYER_KEY_LEFT = {"Player1": K_a, "Player2": K_LEFT}
+PLAYER_KEY_RIGHT = {"Player1": K_d, "Player2": K_RIGHT}
 
-PLAYER_KEY_SHOOT = {
-    "Player1": K_SPACE,
-    "Player2": K_RETURN
-}
+PLAYER_KEY_SHOOT = {"Player1": K_SPACE, "Player2": K_RETURN}
 
-ENTITY_SHOOT_DELAY = {
-    "Player1": 30,
-    "Player2": 30,
-}
+ENTITY_SHOOT_DELAY = {"Player1": 30, "Player2": 30}
 
 ENTITY_DAMAGE = {
     "bulletPlayer1": 10,
@@ -87,16 +66,9 @@ ENTITY_DAMAGE = {
 }
 
 
-ENTITY_SCORE = {
-    "AsteroidLarge": 100,
-    "AsteroidMedium": 100,
-    "AsteroidSmall": 100,
-}
+ENTITY_SCORE = {"AsteroidLarge": 100, "AsteroidMedium": 100, "AsteroidSmall": 100}
 
-VOLUME = {
-    "music": 0.07,
-    "sound": 0.1
-}
+VOLUME = {"music": 0.07, "sound": 0.1}
 
 SCORE_POS = {
     "title": (WIN_WIDTH / 2, 100),
@@ -112,7 +84,5 @@ SCORE_POS = {
     6: (WIN_WIDTH / 2, 500),
     7: (WIN_WIDTH / 2, 530),
     8: (WIN_WIDTH / 2, 560),
-    9: (WIN_WIDTH / 2, 590)
-
-    
+    9: (WIN_WIDTH / 2, 590),
 }

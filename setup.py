@@ -1,24 +1,28 @@
-from cx_Freeze import setup, Executable
 import os
 import sys
+
+from cx_Freeze import Executable, setup
 
 root = os.path.dirname(os.path.abspath(__file__))
 main_script = os.path.join(root, "main.py")
 
 all_forder = ["classPack", "Assets"]
 
-base = None
-if sys.platform == "win32":
-    base = "Win32GUI"
+base = "Win32GUI" if sys.platform == "win32" else None
 
 include_files = []
-
-for folder in all_forder:  # Aqui 'folder' é definido
+for folder in all_forder:
     folder_path = os.path.join(root, folder)
     if os.path.exists(folder_path):
         include_files.append((folder_path, folder))
 
-executable = [Executable(main_script, base=base)]
+executables = [
+    Executable(
+        main_script,
+        base=base,
+        target_name="Asteroids X",
+    )
+]
 
 setup(
     name="Asteroids X",
@@ -26,9 +30,9 @@ setup(
     description="Asteroids X application",
     options={
         "build_exe": {
-            "packages": ["pygame", "os"],
-            "include_files": include_files,  
+            "packages": ["pygame", "os", "sqlite3"],
+            "include_files": include_files,
         }
     },
-    executables=executable
+    executables=executables,
 )

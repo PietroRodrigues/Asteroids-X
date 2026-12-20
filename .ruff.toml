@@ -1,0 +1,36 @@
+target-version = "py311"
+line-length = 100
+indent-width = 4
+
+lint.select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+]
+lint.ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # do not perform function calls in argument defaults
+    "E701",  # multiple statements on one line (colon) - common in this codebase
+    "F403",  # star imports - used throughout project
+    "F405",  # undefined names from star imports - expected with star imports
+    "SIM102", # nested if statements - style preference
+    "W291",  # trailing whitespace
+    "W293",  # blank line contains whitespace
+    "W292",  # no newline at end of file
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[lint.isort]
+split-on-trailing-comma = false
+
+[lint.per-file-ignores]
+"setup.py" = ["S101"]  # assert usado para validação no build

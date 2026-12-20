@@ -1,21 +1,24 @@
-from classPack.Entity import Entity
-from classPack.Const import *
-from classPack.Bullet import Bullet
-import pygame
 import math
+
+import pygame
+
+from classPack.Bullet import Bullet
+from classPack.Const import *
+from classPack.Entity import Entity
+
 
 class Player(Entity):
     def __init__(self, name: str, position: tuple):
-        super().__init__(name,'player',position, (60, 60))
+        super().__init__(name, "player", position, (60, 60))
         self.health = ENTITY_HEALTH[self.name]
         self.shoot_delay = 1
         self.score = 0
-        self.angle = 0                 
-        self.speed = 0.0             
+        self.angle = 0
+        self.speed = 0.0
         self.max_speed = ENTITY_SPEED[self.name]
         self.acceleration = 0.1
         self.rotation_speed = ENTITY_SPEED[self.name]
-        self.direction = pygame.Vector2(0, -1)  
+        self.direction = pygame.Vector2(0, -1)
 
     def move(self):
         press_keys = pygame.key.get_pressed()
@@ -46,7 +49,6 @@ class Player(Entity):
 
         red = math.radians(self.angle)
         self.direction = pygame.Vector2(math.sin(red), -math.cos(red))
-        
 
         self.pos_x += self.direction.x * self.speed
         self.pos_y += self.direction.y * self.speed
@@ -54,7 +56,7 @@ class Player(Entity):
         self.rect.x = int(self.pos_x)
         self.rect.y = int(self.pos_y)
 
-    def draw(self, window : pygame.Surface):
+    def draw(self, window: pygame.Surface):
         rotated_image = pygame.transform.rotate(self.surf, -self.angle)
         rotated_rect = rotated_image.get_rect(center=self.rect.center)
         window.blit(rotated_image, rotated_rect)
@@ -69,4 +71,4 @@ class Player(Entity):
                 rad = math.radians(self.angle)
                 # eixo Y invertido no pygame
                 direction = pygame.Vector2(math.sin(rad), -math.cos(rad))
-                return Bullet(f"bullet{self.name}", self.rect.center, direction,self.angle)
+                return Bullet(f"bullet{self.name}", self.rect.center, direction, self.angle)

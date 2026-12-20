@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-release:
+    name: Validate and Release
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Run Ruff (lint + format check)
+        shell: pwsh
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run MyPy (type checking)
+        shell: pwsh
+        run: |
+          mypy --ignore-missing-imports classPack/ main.py setup.py
+
+      - name: Smoke test (imports and headless init)
+        shell: pwsh
+        run: |
+          $env:SDL_VIDEODRIVER = "dummy"
+          $env:SDL_AUDIODRIVER = "dummy"
+          python -c "import sys,pygame; sys.path.insert(0,'.'); from classPack.Game import Game; from classPack.Const import WIN_WIDTH,WIN_HEIGHT,MENU_OPTION; from classPack.Menu import Menu; from classPack.Level import Level; from classPack.Score import Score; from classPack.EntityFactory import EntityFactory; from classPack.EntityMediator import EntityMediator; from classPack.DBProxy import DBProxy; pygame.init(); pygame.display.set_mode((1,1)); assert WIN_WIDTH==720 and WIN_HEIGHT==720 and len(MENU_OPTION)==5; print('Smoke test OK')"
+
+      - name: Build executable (cx_Freeze)
+        shell: pwsh
+        run: |
+          python setup.py build_exe
+
+      - name: Prepare release package
+        shell: pwsh
+        run: |
+          $buildDirs = Get-ChildItem -Directory build/exe* -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending
+          if (-not $buildDirs) {
+            Write-Host "Nenhum diretorio de build encontrado em build/"
+            Get-ChildItem -Recurse build/ -ErrorAction SilentlyContinue
+            exit 1
+          }
+
+          $buildDir = $buildDirs[0].FullName
+          $exePath = Join-Path $buildDir "Asteroids X.exe"
+          if (-not (Test-Path $exePath)) {
+            $fallbackExe = Get-ChildItem $buildDir -Filter *.exe -File -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($fallbackExe) {
+              $exePath = $fallbackExe.FullName
+              Write-Host "Executavel esperado nao encontrado; usando fallback: $exePath"
+            } else {
+              Write-Host "Nenhum executavel encontrado em: $buildDir"
+              Get-ChildItem $buildDir -Recurse -ErrorAction SilentlyContinue
+              exit 1
+            }
+          }
+
+          $exeSizeMb = [math]::Round((Get-Item $exePath).Length / 1MB, 2)
+          Write-Host "Executavel encontrado: $exePath ($exeSizeMb MB)"
+
+          $version = "auto-main-${{ github.run_number }}"
+          $zipName = "AsteroidsX-$version-windows.zip"
+          $releaseDir = "release/AsteroidsX-$version-windows"
+
+          New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
+          Copy-Item "$buildDir/*" -Destination $releaseDir -Recurse -Force
+          if (Test-Path $zipName) { Remove-Item $zipName -Force }
+          Compress-Archive -Path "$releaseDir/*" -DestinationPath $zipName -Force
+
+          $zipSizeMb = [math]::Round((Get-Item $zipName).Length / 1MB, 2)
+          Write-Host "ZIP criado: $zipName ($zipSizeMb MB)"
+
+          "RELEASE_TAG=$version" >> $env:GITHUB_ENV
+          "RELEASE_NAME=Asteroids X $version (Windows)" >> $env:GITHUB_ENV
+          "RELEASE_ZIP=$zipName" >> $env:GITHUB_ENV
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AsteroidsX-${{ env.RELEASE_TAG }}-windows
+          path: ${{ env.RELEASE_ZIP }}
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: ${{ env.RELEASE_NAME }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            ## Asteroids X (build automatico)
+
+            Release gerado automaticamente pelo CI a partir da branch `main`.
+
+            - Commit: ${{ github.sha }}
+            - Run: ${{ github.run_number }}
+
+            ### Download
+            - Windows: baixe o arquivo ZIP anexado nesta release.
+
+            ### Conteudo
+            - Executavel `.exe` (nao requer Python instalado)
+            - Assets do jogo
+            - Arquivos necessarios para execucao no Windows
+          files: |
+            ${{ env.RELEASE_ZIP }}
+          draft: false
+          prerelease: false
+          make_latest: true

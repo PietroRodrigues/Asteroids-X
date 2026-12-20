@@ -1,0 +1,3 @@
+# Dependências de runtime do Asteroids X
+pygame>=2.5.0
+cx_Freeze>=6.15.0

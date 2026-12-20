@@ -1,10 +1,12 @@
-from classPack.Entity import Entity
-from classPack.Const import *
 import pygame
 
+from classPack.Const import *
+from classPack.Entity import Entity
+
+
 class Bullet(Entity):
-    def __init__(self, name: str, position: tuple, direction: pygame.Vector2 ,angle: float = 0):
-        super().__init__(name, 'Player', position, (20, 20))
+    def __init__(self, name: str, position: tuple, direction: pygame.Vector2, angle: float = 0):
+        super().__init__(name, "Player", position, (20, 20))
         self.damage = ENTITY_DAMAGE[self.name]
         self.direction = direction
         self.speed = ENTITY_SPEED[self.name]
