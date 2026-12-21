@@ -41,7 +41,7 @@ jobs:
       - name: Run MyPy (type checking)
         shell: pwsh
         run: |
-          mypy --ignore-missing-imports classPack/ main.py setup.py
+          mypy --config-file mypy.ini classPack main.py setup.py
 
       - name: Smoke test (imports and headless init)
         shell: pwsh

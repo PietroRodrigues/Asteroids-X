@@ -1,4 +1,5 @@
 import sqlite3 as sql
+from typing import Any
 
 
 class DBProxy:
@@ -18,8 +19,11 @@ class DBProxy:
         )
         self.conection.commit()
 
-    def relative_top10(self) -> list:
-        return self.conection.execute("SELECT * FROM dados ORDER BY score DESC LIMIT 10").fetchall()
+    def relative_top10(self) -> list[tuple[Any, ...]]:
+        rows: list[tuple[Any, ...]] = self.conection.execute(
+            "SELECT * FROM dados ORDER BY score DESC LIMIT 10"
+        ).fetchall()
+        return rows
 
     def close(self):
         return self.conection.close()

@@ -44,7 +44,7 @@ class Score:
                 text = "Enter your name (3 characters):"
                 score = player_score[0]
             elif game_mode == MENU_OPTION[1]:
-                score = (player_score[0] + player_score[1]) / 2
+                score = int((player_score[0] + player_score[1]) / 2)
                 text = "Enter team name (3 characters):"
             elif game_mode == MENU_OPTION[2]:
                 score = max(player_score)
