@@ -1,25 +1,9 @@
-import pygame
+import os
+import sys
 
-from classPack.Const import *
-from classPack.Entity import Entity
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
-
-class Bullet(Entity):
-    def __init__(self, name: str, position: tuple, direction: pygame.Vector2, angle: float = 0):
-        super().__init__(name, "Player", position, (20, 20))
-        self.damage = ENTITY_DAMAGE[self.name]
-        self.direction = direction
-        self.speed = ENTITY_SPEED[self.name]
-        self.angle = angle
-
-    def move(self):
-        self.pos_x += self.direction.x * self.speed
-        self.pos_y += self.direction.y * self.speed
-
-        self.rect.x = int(self.pos_x)
-        self.rect.y = int(self.pos_y)
-
-    def draw(self, window: pygame.Surface):
-        rotated_image = pygame.transform.rotate(self.surf, -self.angle)
-        rotated_rect = rotated_image.get_rect(center=self.rect.center)
-        window.blit(rotated_image, rotated_rect)
+from asteroids.game.entities.bullet import Bullet  # noqa: E402, F401

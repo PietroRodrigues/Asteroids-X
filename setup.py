@@ -6,7 +6,7 @@ from cx_Freeze import Executable, setup
 root = os.path.dirname(os.path.abspath(__file__))
 main_script = os.path.join(root, "main.py")
 
-all_forder = ["classPack", "Assets"]
+all_forder = ["classPack", "Assets", "src"]
 
 base = "Win32GUI" if sys.platform == "win32" else None
 
@@ -23,7 +23,11 @@ setup(
     version="1.0",
     description="Asteroids X application",
     options={
-        "build_exe": {"packages": ["pygame", "os", "sqlite3"], "include_files": include_files}
+        "build_exe": {
+            "packages": ["pygame", "os", "sqlite3", "asteroids"],
+            "include_files": include_files,
+            "path": sys.path + [os.path.join(root, "src")],
+        }
     },
     executables=executables,
 )
